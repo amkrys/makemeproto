@@ -5382,3 +5382,14 @@ html[lang="hi"] .receipt .pinbox__row::before { content: "Kahan bhejna hai? 📍
 .qa__proto { flex: none; width: 40px; height: 37px; overflow: visible; transform: rotate(4deg); }
 .qa__proto--big { width: 64px; height: 59px; }
 .pqa__count[hidden] { display: none; }
+/* shared popup body (fit guarantee and other short explainers) */
+button.fitg { width: calc(100% - 8px); font: inherit; text-align: left; cursor: pointer; }
+.msheet__box { max-width: 480px; }
+.msheet__body { padding: 18px 20px 20px; display: grid; gap: 16px; }
+.msheet__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.msheet__steps li { display: flex; gap: 12px; align-items: flex-start; }
+.msheet__steps li > span { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--n); font-size: 1.2rem; }
+.msheet__steps b { display: block; font-size: 1rem; margin-bottom: 2px; }
+.msheet__steps p { margin: 0; font-size: .9rem; color: var(--ink-2); line-height: 1.45; }
+.msheet__note { margin: 0; font-size: .82rem; color: var(--muted); }
+.msheet__btns { display: flex; flex-wrap: wrap; gap: 10px; }

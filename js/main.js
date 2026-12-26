@@ -3798,6 +3798,33 @@ document.addEventListener("click", (e) => {
 });
 
 const protoMini = (big) => `<svg class="qa__proto${big ? " qa__proto--big" : ""}" viewBox="0 0 120 110" aria-hidden="true"><g><path class="proto__side" d="M98 26 112 14v62l-14 14Z"/><path class="proto__top" d="M22 26 36 14h76L98 26Z"/><rect class="proto__front" x="22" y="26" width="76" height="64" rx="6"/><path class="proto__lines" d="M22 46h76M22 66h76"/><g transform="translate(46 50)"><circle r="10" fill="#fff"/><circle class="proto__pupil" r="4.5"/></g><g transform="translate(74 50)"><circle r="10" fill="#fff"/><circle class="proto__pupil" r="4.5"/></g><path d="M50 70q10 8 20 0" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>${window.mmpOutfitSvg ? window.mmpOutfitSvg().replace('transform="translate(0 10)"', "") : ""}</g></svg>`;
+/* one shared popup (same look as the 3D viewer and the game): mmpSheet(title, html) */
+window.mmpSheet = (title, html) => {
+  const d = document.createElement("div");
+  d.className = "v3d msheet"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", title);
+  d.innerHTML = `<div class="v3d__box msheet__box"><div class="v3d__top"><p class="v3d__title hand">${title}</p><button type="button" class="v3d__x" aria-label="${T("Band karo", "Close")}">✕</button></div><div class="msheet__body">${html}</div></div>`;
+  document.body.appendChild(d); document.body.classList.add("v3d-on");
+  const close = () => { d.remove(); document.body.classList.remove("v3d-on"); removeEventListener("keydown", esc); };
+  const esc = (e) => { if (e.key === "Escape") close(); };
+  addEventListener("keydown", esc);
+  $(".v3d__x", d).addEventListener("click", close);
+  d.addEventListener("click", (e) => { if (e.target === d) close(); });
+  $(".v3d__x", d).focus();
+  return d;
+};
+/* Fit guarantee: how it works, right here (the full rules stay on the refund page) */
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("[data-fit-info]")) return;
+  const steps = [
+    ["📏", T("Apna size batao", "Tell us your size"), T("Head ya body ka naap daalo. Hum print se pehle size confirm karte hain.", "Add your head or body measurement. We confirm the size with you before printing.")],
+    ["📦", T("Aane pe pehen ke dekho", "Try it on when it arrives"), T("Fit nahi hua? 48 ghante ke andar WhatsApp pe order ID aur photo ya video bhejo.", "Doesn't fit well? WhatsApp us within 48 hours with your order ID and a photo or short video.")],
+    ["🛠️", T("Hum free mein theek karenge", "We fix it, free"), T("Padding, strap ya fit adjust karenge, ya sahi size mein dobara print. Koi extra charge nahi.", "We adjust the padding, straps or fit, or reprint it in the right size. No extra cost.")],
+  ];
+  mmpSheet(`✌️ ${T("Fit ki guarantee", "Fit guarantee")}`, `<ol class="msheet__steps">${steps.map(([ic, h, t], i) => `<li style="--n:${["#fff1a8", "#d7f4e8", "#ffd9cf"][i]}"><span aria-hidden="true">${ic}</span><div><b>${h}</b><p>${t}</p></div></li>`).join("")}</ol>
+    <p class="msheet__note">${T("Ye sirf fit ke liye hai. Print ke baad design, colour ya character badalna naya order hoga.", "This covers fit only. A different design, colour or character after printing is a new order.")}</p>
+    <div class="msheet__btns"><a class="btn btn--sm btn--wa" href="#" data-wa="${escHtml(T("Hi MakeMeProto, mere order ka fit sahi nahi hai.", "Hi MakeMeProto, my order doesn't fit well."))}">${T("WhatsApp karo", "Message us")}</a><a class="btn btn--ghost btn--sm" href="refund.html#fit">${T("Poori policy →", "Full policy →")}</a></div>`);
+  $$(".msheet [data-wa]").forEach((a) => { a.href = waLink(a.dataset.wa); a.target = "_blank"; a.rel = "noopener"; });
+});
 /* ---------- Product questions: answered ones show here; new ones go to the Ops app (Inbox → Questions) ---------- */
 function initQA(sec, p) {
   sec.innerHTML = `<div class="pqa__head"><h2 class="pdp__h">${T("Sawaal aur jawaab", "Questions & answers")}</h2><span class="pqa__count mono" data-qa-count hidden></span></div>
