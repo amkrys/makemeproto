@@ -5417,3 +5417,5 @@ button.fitg { width: calc(100% - 8px); font: inherit; text-align: left; cursor: 
 .fitpop__end { display: grid; gap: 10px; }
 .msheet .msheet__btns { align-items: center; }
 @media (prefers-reduced-motion: reduce) { .fitpop__proto, .fitpop__stamp { animation: none; } }
+.fitpop__stamp { width: 100px; height: 100px; }
+.fitpop__stamp b { font-size: 1.35rem; }
