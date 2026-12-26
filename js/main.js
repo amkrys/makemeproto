@@ -3276,7 +3276,7 @@ function initProto() {
   } else proto.classList.add("is-up");
 }
 
-/* ---------- Home: glide between screen 1 (intro) and screen 2 (printer) on laptops ----------
+/* ---------- Home: glide between screen 1 (intro) and the next screen (usually the printer) on laptops ----------
    Scroll down from the intro → glides to the printer. Scroll up at the printer → glides back to the top.
    Everywhere else the page scrolls normally. Phones and small screens are never touched. */
 function initScreens() {
@@ -3284,7 +3284,9 @@ function initScreens() {
   if (!play || !intro) return;
   const fits = matchMedia("(min-width: 861px) and (min-height: 640px) and (pointer: fine)");
   const navH = () => $(".nav")?.offsetHeight || 72;
-  const playTop = () => Math.round(play.getBoundingClientRect().top + scrollY - navH());
+  // the glide goes to whatever comes right after the intro (the festive gift row or recently viewed when they show, else the printer)
+  const nextScreen = () => { let el = intro.nextElementSibling; while (el && (el.hidden || el.tagName !== "SECTION" || !el.offsetHeight)) el = el.nextElementSibling; return el || play; };
+  const playTop = () => Math.round(nextScreen().getBoundingClientRect().top + scrollY - navH());
   let busy = false;
   const glide = (y) => {
     busy = true;
